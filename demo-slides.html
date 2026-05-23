@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Qoder 产品演示 · 由浅入深</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #05060a; color: #e9ecf2; font-family: "Noto Sans SC", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+
+:root {
+  --bg-0:        #05060a;
+  --bg-1:        #0a0d14;
+  --bg-2:        #11151f;
+  --surface:     #161a26;
+  --line:        #232838;
+  --line-soft:   rgba(255,255,255,0.08);
+  --ink:         #f4f6fb;
+  --ink-2:       #c8cee0;
+  --ink-3:       #8a93ad;
+  --ink-4:       #5b637a;
+  --accent:      #7c5cff;
+  --accent-2:    #25d0a8;
+  --accent-3:    #ff7a59;
+  --gold:        #f0c674;
+  --grid:        rgba(255,255,255,0.04);
+  --gap-xs: clamp(0.25rem, 0.5vw, 0.5rem);
+  --gap-sm: clamp(0.5rem, 1vw, 1rem);
+  --gap-md: clamp(1rem, 2vw, 2rem);
+  --gap-lg: clamp(2rem, 4vw, 4rem);
+  --gap-xl: clamp(3rem, 6vw, 6rem);
+  --pad-slide: clamp(2.5rem, 6vw, 6rem);
+}
+
+.deck { position: relative; width: 100vw; height: 100vh; height: 100dvh; }
+.slide {
+  position: absolute; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
+  overflow: hidden; padding: var(--pad-slide); display: flex; flex-direction: column;
+  opacity: 0; visibility: hidden; transform: translateY(2vh);
+  transition: opacity 600ms ease, transform 700ms cubic-bezier(.2,.65,.2,1), visibility 0s linear 700ms;
+  background: var(--bg-0);
+}
+.slide.active { opacity: 1; visibility: visible; transform: translateY(0); transition: opacity 600ms ease, transform 700ms cubic-bezier(.2,.65,.2,1), visibility 0s; }
+
+.bg-grid::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: clamp(40px, 5vw, 70px) clamp(40px, 5vw, 70px);
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%); pointer-events: none; z-index: 0;
+}
+.bg-glow::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at 18% 22%, rgba(124,92,255,0.30), transparent 40%), radial-gradient(circle at 82% 78%, rgba(37,208,168,0.22), transparent 45%), radial-gradient(circle at 60% 12%, rgba(255,122,89,0.12), transparent 40%);
+  pointer-events: none; z-index: 0;
+}
+.slide > * { position: relative; z-index: 1; }
+
+.s-head { display: flex; justify-content: space-between; align-items: center; font-family: "JetBrains Mono", monospace; font-size: clamp(0.65rem, 0.8vw, 0.85rem); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-4); margin-bottom: var(--gap-md); }
+.s-head .brand { color: var(--ink-2); display:flex; align-items:center; gap: 0.6em; }
+.s-head .brand .dot { width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 12px var(--accent-2); }
+.s-head .pageno { color: var(--ink-4); }
+.s-foot { margin-top: auto; display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: clamp(0.6rem, 0.75vw, 0.78rem); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-4); }
+
+.reveal { opacity: 0; transform: translateY(1.2rem); transition: opacity 700ms ease, transform 800ms cubic-bezier(.2,.65,.2,1); }
+.slide.active .reveal { opacity: 1; transform: translateY(0); }
+.slide.active .r-1 { transition-delay: 100ms; }
+.slide.active .r-2 { transition-delay: 220ms; }
+.slide.active .r-3 { transition-delay: 340ms; }
+.slide.active .r-4 { transition-delay: 460ms; }
+.slide.active .r-5 { transition-delay: 580ms; }
+.slide.active .r-6 { transition-delay: 700ms; }
+.slide.active .r-7 { transition-delay: 820ms; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 0.5em; font-family: "JetBrains Mono", monospace; font-size: clamp(0.7rem, 0.85vw, 0.95rem); letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-2); }
+.eyebrow::before { content: ""; width: clamp(20px, 2vw, 36px); height: 1px; background: var(--accent-2); display: inline-block; }
+.h-display { font-family: "Inter", "Noto Sans SC", sans-serif; font-weight: 800; font-size: clamp(2.8rem, 8vw, 7.2rem); line-height: 0.95; letter-spacing: -0.02em; color: var(--ink); }
+.h-1 { font-family: "Inter", "Noto Sans SC", sans-serif; font-weight: 700; font-size: clamp(2.2rem, 5.5vw, 4.6rem); line-height: 1.05; letter-spacing: -0.015em; color: var(--ink); }
+.h-2 { font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.6rem); line-height: 1.15; color: var(--ink); }
+.h-3 { font-weight: 600; font-size: clamp(1.05rem, 1.6vw, 1.5rem); color: var(--ink); }
+.body-lg { font-size: clamp(1rem, 1.4vw, 1.4rem); line-height: 1.55; color: var(--ink-2); font-weight: 400; }
+.body-md { font-size: clamp(0.95rem, 1.2vw, 1.18rem); line-height: 1.6; color: var(--ink-2); }
+.body-sm { font-size: clamp(0.82rem, 1vw, 1rem); line-height: 1.55; color: var(--ink-3); }
+.mono { font-family: "JetBrains Mono", monospace; }
+.accent { color: var(--accent); }
+.accent-2 { color: var(--accent-2); }
+.accent-3 { color: var(--accent-3); }
+.gold { color: var(--gold); }
+
+/* === SECTION DIVIDER === */
+.section-divider { justify-content: center; align-items: flex-start; }
+.section-divider .num { font-family: "JetBrains Mono", monospace; font-size: clamp(0.85rem, 1.1vw, 1.2rem); color: var(--accent-2); letter-spacing: 0.3em; margin-bottom: var(--gap-md); }
+.section-divider .label { font-family: "Inter", "Noto Sans SC", sans-serif; font-weight: 800; font-size: clamp(3.5rem, 11vw, 9rem); line-height: 0.9; letter-spacing: -0.03em; background: linear-gradient(135deg, var(--ink) 0%, var(--accent) 50%, var(--accent-2) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; max-width: 95%; }
+.section-divider .desc { margin-top: var(--gap-md); max-width: 60%; font-size: clamp(1rem, 1.3vw, 1.35rem); color: var(--ink-3); line-height: 1.55; }
+
+/* === DEMO STEP LAYOUT === */
+.demo-step { flex: 1; display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr); gap: var(--gap-xl); align-items: start; padding-top: var(--gap-sm); }
+.demo-step .text-side { display: flex; flex-direction: column; gap: var(--gap-md); }
+.demo-step .visual-side { border: 1px solid var(--line); border-radius: clamp(10px, 1.2vw, 14px); background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent); overflow: hidden; min-height: 0; display: flex; flex-direction: column; }
+.demo-step .visual-header { padding: clamp(0.7rem, 1.2vw, 1rem) clamp(1rem, 1.6vw, 1.4rem); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 0.6em; font-family: "JetBrains Mono", monospace; font-size: clamp(0.65rem, 0.8vw, 0.85rem); color: var(--ink-3); letter-spacing: 0.1em; }
+.demo-step .visual-header .dot { width: 0.5em; height: 0.5em; border-radius: 50%; }
+.demo-step .visual-header .dot.g { background: var(--accent-2); }
+.demo-step .visual-header .dot.r { background: var(--accent-3); }
+.demo-step .visual-header .dot.y { background: var(--gold); }
+.demo-step .visual-body { padding: clamp(1rem, 1.6vw, 1.6rem); flex: 1; display: flex; flex-direction: column; gap: var(--gap-sm); font-family: "JetBrains Mono", monospace; font-size: clamp(0.78rem, 0.95vw, 0.95rem); overflow: hidden; }
+.demo-step .code-block { background: var(--bg-2); border: 1px solid var(--line); border-radius: clamp(6px, 0.8vw, 10px); padding: clamp(0.7rem, 1.2vw, 1.2rem); color: var(--ink-2); line-height: 1.6; overflow: auto; }
+.demo-step .code-block .comment { color: var(--ink-4); }
+.demo-step .code-block .key { color: var(--accent); }
+.demo-step .code-block .str { color: var(--accent-2); }
+.demo-step .code-block .fn { color: var(--gold); }
+
+/* === STEP NUMBER BADGE === */
+.step-badge { display: inline-flex; align-items: center; justify-content: center; width: clamp(32px, 2.5vw, 44px); height: clamp(32px, 2.5vw, 44px); border-radius: 50%; background: var(--accent); color: #fff; font-family: "Inter", sans-serif; font-weight: 800; font-size: clamp(0.9rem, 1.2vw, 1.2rem); flex-shrink: 0; }
+.step-row { display: flex; align-items: flex-start; gap: clamp(0.8rem, 1.2vw, 1.2rem); padding: clamp(0.6rem, 1vw, 1rem) 0; border-bottom: 1px solid var(--line-soft); }
+.step-row:last-child { border-bottom: none; }
+.step-row .step-content { display: flex; flex-direction: column; gap: 0.25em; }
+.step-row .step-content h4 { font-size: clamp(1rem, 1.3vw, 1.25rem); font-weight: 600; color: var(--ink); }
+.step-row .step-content p { font-size: clamp(0.85rem, 1.05vw, 1.05rem); color: var(--ink-3); line-height: 1.5; }
+
+/* === MODE CARDS === */
+.mode-grid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.8rem, 1.2vw, 1.2rem); align-content: center; }
+.mode-card { border: 1px solid var(--line); border-radius: clamp(10px, 1.2vw, 14px); padding: clamp(1.2rem, 1.8vw, 1.8rem); display: flex; flex-direction: column; gap: clamp(0.5rem, 0.8vw, 0.8rem); background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent); position: relative; }
+.mode-card .level { position: absolute; top: -1px; right: clamp(0.8rem, 1.2vw, 1.2rem); background: var(--accent); color: #fff; font-family: "JetBrains Mono", monospace; font-size: clamp(0.55rem, 0.65vw, 0.7rem); padding: 0.3em 0.7em; letter-spacing: 0.15em; text-transform: uppercase; border-radius: 0 0 6px 6px; }
+.mode-card .level.l2 { background: var(--accent-2); }
+.mode-card .level.l3 { background: var(--gold); color: var(--bg-0); }
+.mode-card .level.l4 { background: var(--accent-3); }
+.mode-card .mname { font-size: clamp(1.1rem, 1.5vw, 1.5rem); font-weight: 700; color: var(--ink); }
+.mode-card .mdesc { font-size: clamp(0.82rem, 1vw, 1rem); color: var(--ink-3); line-height: 1.5; }
+.mode-card .mfeat { margin-top: auto; font-family: "JetBrains Mono", monospace; font-size: clamp(0.6rem, 0.75vw, 0.78rem); color: var(--ink-4); letter-spacing: 0.08em; line-height: 1.6; padding-top: clamp(0.5rem, 0.8vw, 0.8rem); border-top: 1px solid var(--line); }
+
+/* === SUMMARY PYRAMID === */
+.pyramid { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--gap-md); }
+.pyramid-level { width: 100%; border: 1px solid var(--line); border-radius: clamp(8px, 1vw, 12px); padding: clamp(1rem, 1.6vw, 1.6rem); display: flex; align-items: center; gap: var(--gap-md); background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent); }
+.pyramid-level .pnum { font-family: "JetBrains Mono", monospace; font-size: clamp(0.7rem, 0.9vw, 0.95rem); color: var(--accent-2); letter-spacing: 0.2em; min-width: clamp(60px, 6vw, 90px); }
+.pyramid-level .ptitle { font-size: clamp(1.1rem, 1.6vw, 1.5rem); font-weight: 700; color: var(--ink); }
+.pyramid-level .pdesc { font-size: clamp(0.85rem, 1.1vw, 1.1rem); color: var(--ink-3); margin-left: auto; }
+.pyramid-level.highlight { border-color: var(--accent); background: linear-gradient(180deg, rgba(124,92,255,0.08), transparent); }
+
+/* === NAV === */
+.deck-nav { position: fixed; bottom: clamp(1rem, 2vw, 2rem); left: 50%; transform: translateX(-50%); display: flex; gap: clamp(6px, 0.7vw, 10px); z-index: 1000; padding: 0.5em 0.8em; background: rgba(10,13,20,0.7); border: 1px solid var(--line); border-radius: 999px; backdrop-filter: blur(12px); }
+.deck-nav .nav-dot { width: clamp(6px, 0.65vw, 9px); height: clamp(6px, 0.65vw, 9px); border-radius: 50%; background: rgba(255,255,255,0.18); cursor: pointer; border: none; padding: 0; transition: background .3s ease, transform .3s ease; }
+.deck-nav .nav-dot:hover { background: rgba(255,255,255,0.4); }
+.deck-nav .nav-dot.active { background: var(--accent-2); transform: scale(1.4); box-shadow: 0 0 10px var(--accent-2); }
+.progress-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1001; background: rgba(255,255,255,0.06); }
+.progress-bar .fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: 0%; transition: width .5s ease; }
+.hint { position: fixed; bottom: clamp(1rem, 2vw, 2rem); right: clamp(1rem, 2vw, 2rem); z-index: 1000; font-family: "JetBrains Mono", monospace; font-size: clamp(0.65rem, 0.78vw, 0.8rem); color: var(--ink-4); letter-spacing: 0.16em; text-transform: uppercase; display: flex; gap: 0.6em; }
+.hint kbd { padding: 0.2em 0.55em; border: 1px solid var(--line); border-radius: 4px; background: rgba(255,255,255,0.04); color: var(--ink-2); }
+
+@media (max-height: 700px) { :root { --pad-slide: clamp(1.5rem, 4vw, 3.5rem); } }
+@media (max-height: 600px) { :root { --pad-slide: clamp(1rem, 3vw, 2.5rem); } .h-1 { font-size: clamp(1.6rem, 4vw, 3.2rem); } }
+@media (prefers-reduced-motion: reduce) { .slide, .reveal { transition: none !important; } .slide.active .reveal { transform: none; opacity: 1; } }
+</style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+<main class="deck" id="deck">
+
+<!-- === SLIDE 1: TITLE === -->
+<section class="slide s1 bg-grid bg-glow active" data-slide="1">
+  <div style="display:flex; flex-direction:column; justify-content:center; height:100%; gap: var(--gap-md);">
+    <div style="display:flex; align-items:center; gap: 0.8em; font-family:'JetBrains Mono', monospace; letter-spacing: 0.2em; font-size: clamp(0.75rem, 0.9vw, 0.95rem); color: var(--ink-3); text-transform: uppercase;" class="reveal r-1">
+      <div style="width: clamp(28px, 2.4vw, 38px); height: clamp(28px, 2.4vw, 38px); border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-family:'Inter'; font-size: clamp(16px, 1.4vw, 22px);">Q</div>
+      <span>QODER · 产品演示</span>
+    </div>
+    <h1 style="font-family: 'Inter', 'Noto Sans SC', sans-serif; font-weight: 900; font-size: clamp(3.8rem, 13vw, 12rem); line-height: 0.88; letter-spacing: -0.04em; background: linear-gradient(180deg, #ffffff 30%, #6b7290 100%); -webkit-background-clip: text; background-clip: text; color: transparent;" class="reveal r-2">实操演示</h1>
+    <div style="display:flex; align-items:center; gap: clamp(0.6rem, 1vw, 1rem); font-family: 'JetBrains Mono', monospace; font-size: clamp(0.85rem, 1.1vw, 1.15rem); color: var(--ink-2); letter-spacing: 0.12em; text-transform: uppercase;" class="reveal r-3"><div style="width: clamp(36px, 4vw, 80px); height: 2px; background: var(--accent-2);"></div><span>由浅入深 · 三个层级</span></div>
+    <p style="font-size: clamp(1.1rem, 1.8vw, 1.8rem); color: var(--ink-2); max-width: 70%; line-height: 1.45; font-weight: 400;" class="reveal r-4">从对话式编程，到代理式编程，再到自主式编程——三个真实场景，完整呈现。</p>
+  </div>
+  <div class="s-foot reveal r-5"><span>QODER.COM</span><span>01 / 14</span></div>
+</section>
+
+<!-- === SLIDE 2: 界面导览 === -->
+<section class="slide bg-grid" data-slide="2">
+  <div class="s-head"><div class="brand"><span class="dot"></span>界面导览</div><div class="pageno">02 / 14</div></div>
+  <div class="demo-step">
+    <div class="text-side">
+      <span class="eyebrow reveal r-1">UI OVERVIEW</span>
+      <h2 class="h-1 reveal r-2">Qoder IDE<br/><span class="accent-2">界面布局</span></h2>
+      <div style="display:flex; flex-direction:column; gap: var(--gap-sm);">
+        <div class="step-row reveal r-3"><div class="step-badge">1</div><div class="step-content"><h4>左侧边栏</h4><p>文件树 · <span class="accent-2">Repo Wiki</span> · 搜索</p></div></div>
+        <div class="step-row reveal r-4"><div class="step-badge">2</div><div class="step-content"><h4>中间编辑器</h4><p>写代码的主区域，和 VS Code 一致</p></div></div>
+        <div class="step-row reveal r-5"><div class="step-badge">3</div><div class="step-content"><h4>右侧 AI 面板</h4><p>Ask · Agent · Quest · Experts 四种模式</p></div></div>
+      </div>
+    </div>
+    <div class="visual-side reveal r-3">
+      <div class="visual-header"><span class="dot g"></span>IDE LAYOUT · QODER</div>
+      <div class="visual-body" style="display:grid; grid-template-columns: 0.22fr 1fr 0.35fr; gap: 0; min-height: min(50vh, 400px); font-size: clamp(0.65rem, 0.8vw, 0.85rem);">
+        <div style="border-right: 1px solid var(--line); padding: 0.8em; display:flex; flex-direction:column; gap: 0.5em; color: var(--ink-3);">
+          <div style="color: var(--ink); font-weight: 600;">📁 EXPLORER</div>
+          <div>src/</div>
+          <div style="padding-left: 1em;">components/</div>
+          <div style="padding-left: 1em;">services/</div>
+          <div style="padding-left: 1em;">utils/</div>
+          <div style="margin-top: auto; color: var(--accent-2);">📖 Repo Wiki</div>
+          <div>🔍 Search</div>
+        </div>
+        <div style="padding: 0.8em; display:flex; flex-direction:column; gap: 0.5em; color: var(--ink-3);">
+          <div style="color: var(--ink); font-weight: 600; border-bottom: 1px solid var(--line); padding-bottom: 0.5em;">orderService.js</div>
+          <div><span class="accent">async function</span> <span style="color:var(--gold)">getOrderById</span>(id) {</div>
+          <div style="padding-left: 1.5em;"><span class="accent">const</span> order = <span class="accent">await</span> db...</div>
+          <div style="padding-left: 1.5em;"><span class="accent">return</span> order;</div>
+          <div>}</div>
+          <div style="margin-top: auto; color: var(--ink-4); font-size: 0.85em;">Ln 42, Col 12 · UTF-8</div>
+        </div>
+        <div style="border-left: 1px solid var(--line); padding: 0.8em; display:flex; flex-direction:column; gap: 0.5em; color: var(--ink-3);">
+          <div style="color: var(--ink); font-weight: 600;">🤖 AI PANEL</div>
+          <div style="display:flex; gap: 0.3em; flex-wrap: wrap;">
+            <span style="background: var(--accent); color: #fff; padding: 0.15em 0.5em; border-radius: 4px; font-size: 0.85em;">Ask</span>
+            <span style="background: var(--surface); padding: 0.15em 0.5em; border-radius: 4px; font-size: 0.85em;">Agent</span>
+            <span style="background: var(--surface); padding: 0.15em 0.5em; border-radius: 4px; font-size: 0.85em;">Quest</span>
+            <span style="background: var(--surface); padding: 0.15em 0.5em; border-radius: 4px; font-size: 0.85em;">Experts</span>
+          </div>
+          <div style="margin-top: auto; border-top: 1px solid var(--line); padding-top: 0.5em; color: var(--ink-4); font-size: 0.85em;">Type a message...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><span>UI OVERVIEW</span><span>02 / 14</span></div>
+</section>
+
+<!-- === SLIDE 3: 四种模式 === -->
+<section class="slide bg-grid" data-slide="3">
+  <div class="s-head"><div class="brand"><span class="dot"></span>四种模式</div><div class="pageno">03 / 14</div></div>
+  <div style="display:flex; flex-direction:column; gap: var(--gap-sm);">
+    <span class="eyebrow reveal r-1">AI MODES · 4 LEVELS</span>
+    <h2 class="h-1 reveal r-2">从对话到自主，<span class="accent-2">四个层级</span></h2>
+  </div>
+  <div class="mode-grid" style="margin-top: var(--gap-lg);">
+    <div class="mode-card reveal r-3">
+      <div class="level">L1</div>
+      <div class="mname">Ask Mode</div>
+      <div class="mdesc">对话式编程。问问题、要代码片段、解释代码。所有 AI 工具都能做的基础能力。</div>
+      <div class="mfeat">自然语言 → 代码片段<br/>Inline Chat · @提及文件</div>
+    </div>
+    <div class="mode-card reveal r-4">
+      <div class="level l2">L2</div>
+      <div class="mname">Agent Mode</div>
+      <div class="mdesc">代理式编程。AI 像工程师一样规划、执行、验证。你确认它的每一步修改。</div>
+      <div class="mfeat">需求描述 → 多文件协作<br/>Action Flow · Code Review</div>
+    </div>
+    <div class="mode-card reveal r-5">
+      <div class="level l3">L3</div>
+      <div class="mname">Quest Mode</div>
+      <div class="mdesc">自主式编程。Spec 驱动，AI 自己规划、执行、修复。最长 26 小时不间断。</div>
+      <div class="mfeat">Spec → 自主执行 → 交付<br/>长程任务 · 自我修复</div>
+    </div>
+    <div class="mode-card reveal r-6">
+      <div class="level l4">L4</div>
+      <div class="mname">Experts Mode</div>
+      <div class="mdesc">专家团模式。多智能体并行协作——前端、后端、测试各一个 AI 专家。</div>
+      <div class="mfeat">复杂需求 → 多专家并行<br/>分工协作 · 端到端交付</div>
+    </div>
+  </div>
+  <div class="s-foot"><span>4 MODES · PROGRESSIVE AUTONOMY</span><span>03 / 14</span></div>
+</section>
+
+<!-- === SLIDE 4: SECTION === -->
+<section class="slide section-divider bg-grid" data-slide="4">
+  <div class="s-head"><div class="brand"><span class="dot"></span>DEMO · 场景一</div><div class="pageno">04 / 14</div></div>
+  <div class="num reveal r-1">— LEVEL 1 / ASK MODE</div>
+  <h2 class="label reveal r-2">对话式编程</h2>
+  <p class="desc reveal r-3">用自然语言让 AI 写代码——30 秒从需求到落地。</p>
+</section>
+
+<!-- === SLIDE 5: Ask Mode Step 1 === -->
+<section class="slide bg-grid" data-slide="5">
+  <div class="s-head"><div class="brand"><span class="dot"></span>场景一 · Step 1</div><div class="pageno">05 / 14</div></div>
+  <div class="demo-step">
+    <div class="text-side">
+      <span class="eyebrow reveal r-1">ASK MODE · STEP 1</span>
+      <h2 class="h-2 reveal r-2">打开文件，<span class="accent-2">自然语言输入</span></h2>
+      <div style="display:flex; flex-direction:column; gap: var(--gap-sm);">
+        <div class="step-row reveal r-3"><div class="step-badge">1</div><div class="step-content"><h4>定位到文件末尾</h4><p>打开 utils/dateHelper.js，光标放在末尾</p></div></div>
+        <div class="step-row reveal r-4"><div class="step-badge">2</div><div class="step-content"><h4>唤起 Inline Chat</h4><p>按 Ctrl+I（Mac: Cmd+I），在代码旁弹出输入框</p></div></div>
+        <div class="step-row reveal r-5"><div class="step-badge">3</div><div class="step-content"><h4>输入需求</h4><p>用自然语言描述要写的函数</p></div></div>
+      </div>
+    </div>
+    <div class="visual-side reveal r-3">
+      <div class="visual-header"><span class="dot g"></span>INLINE CHAT</div>
+      <div class="visual-body">
+        <div style="color: var(--ink-4); margin-bottom: 0.5em;">// dateHelper.js · Line 28</div>
+        <div class="code-block">
+          <span class="comment">// 已有代码...</span><br/>
+          <span class="key">export function</span> <span class="fn">parseISO</span>(str) { ... }<br/><br/>
+          <span style="color: var(--accent-2);">┌─────────────────────────────────────┐</span><br/>
+          <span style="color: var(--accent-2);">│</span> <span style="color: var(--ink);">写一个 formatOrderDate 函数，接收</span>  <span style="color: var(--accent-2);">│</span><br/>
+          <span style="color: var(--accent-2);">│</span> <span style="color: var(--ink);">Date 对象，返回中文格式字符串</span>      <span style="color: var(--accent-2);">│</span><br/>
+          <span style="color: var(--accent-2);">│</span>                                     <span style="color: var(--accent-2);">│</span><br/>
+          <span style="color: var(--accent-2);">│</span> <span style="background: var(--accent); color: #fff; padding: 0.15em 0.5em; border-radius: 4px;">生成代码</span>                           <span style="color: var(--accent-2);">│</span><br/>
+          <span style="color: var(--accent-2);">└─────────────────────────────────────┘</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><span>ASK MODE · STEP 1</span><span>05 / 14</span></div>
+</section>
+
+<!-- === SLIDE 6: Ask Mode Step 2 === -->
+<section class="slide bg-grid" data-slide="6">
+  <div class="s-head"><div class="brand"><span class="dot"></span>场景一 · Step 2</div><div class="pageno">06 / 14</div></div>
+  <div class="demo-step">
+    <div class="text-side">
+      <span class="eyebrow reveal r-1">ASK MODE · STEP 2</span>
+      <h2 class="h-2 reveal r-2">观察 AI <span class="accent-2">生成过程</span></h2>
+      <p class="body-md reveal r-3">AI 实时输出代码，左侧是生成结果，右侧是差异对比。注意命名风格和项目一致——这是 <strong class="accent-2">Repo Wiki</strong> 的作用。</p>
+      <div class="step-row reveal r-4" style="border-top: 1px solid var(--line); padding-top: var(--gap-md);">
+        <div class="step-content"><h4>观察要点</h4><p>✓ 参数校验（instanceof Date）<br/>✓ 补零处理（padStart）<br/>✓ 命名风格匹配项目规范</p></div>
+      </div>
+    </div>
+    <div class="visual-side reveal r-3">
+      <div class="visual-header"><span class="dot g"></span>GENERATED CODE</div>
+      <div class="visual-body">
+        <div class="code-block">
+          <span class="key">function</span> <span class="fn">formatOrderDate</span>(date) {<br/>
+          &nbsp;&nbsp;<span class="key">if</span> (!(date <span class="key">instanceof</span> Date)) {<br/>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">throw new</span> TypeError(<span class="str">'Expected a Date'</span>);<br/>
+          &nbsp;&nbsp;}<br/>
+          &nbsp;&nbsp;<span class="key">const</span> year = date.getFullYear();<br/>
+          &nbsp;&nbsp;<span class="key">const</span> month = String(date.getMonth() + 1)<br/>
+          &nbsp;&nbsp;&nbsp;&nbsp;.padStart(2, <span class="str">'0'</span>);<br/>
+          &nbsp;&nbsp;<span class="key">const</span> day = String(date.getDate())<br/>
+          &nbsp;&nbsp;&nbsp;&nbsp;.padStart(2, <span class="str">'0'</span>);<br/>
+          &nbsp;&nbsp;<span class="key">return</span> <span class="str">`${year}年${month}月${day}日`</span>;<br/>
+          }
+        </div>
+        <div style="display:flex; gap: 0.5em; margin-top: 0.5em;">
+          <span style="background: var(--accent-2); color: var(--bg-0); padding: 0.3em 0.8em; border-radius: 4px; font-size: 0.85em; font-weight: 600;">✓ Accept</span>
+          <span style="background: var(--surface); padding: 0.3em 0.8em; border-radius: 4px; font-size: 0.85em;">✕ Reject</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><span>ASK MODE · STEP 2</span><span>06 / 14</span></div>
+</section>
+
+<!-- === SLIDE 7: Ask Mode Step 3 === -->
+<section class="slide bg-grid" data-slide="7">
+  <div class="s-head"><div class="brand"><span class="dot"></span>场景一 · Step 3</div><div class="pageno">07 / 14</div></div>
+  <div class="demo-step">
+    <div class="text-side">
+      <span class="eyebrow reveal r-1">ASK MODE · STEP 3</span>
+      <h2 class="h-2 reveal r-2">@提及文件，<span class="accent-2">增强上下文</span></h2>
+      <p class="body-md reveal r-3">用 <code style="background: var(--surface); padding: 0.15em 0.4em; border-radius: 4px; font-family: 'JetBrains Mono', monospace;">@</code> 符号提及文件，让 AI 跨文件理解上下文。AI 不仅生成新代码，还会自动找到所有需要修改的地方。</p>
+      <div class="step-row reveal r-4" style="border-top: 1px solid var(--line); padding-top: var(--gap-md);">
+        <div class="step-content"><h4>关键话术</h4><p><em>"AI 不仅懂代码，还懂你的项目风格——写出的代码不是片段，而是和项目浑然一体的代码。"</em></p></div>
+      </div>
+    </div>
+    <div class="visual-side reveal r-3">
+      <div class="visual-header"><span class="dot g"></span>@ MENTION</div>
+      <div class="visual-body">
+        <div class="code-block">
+          <span style="color: var(--accent-2);">@dateHelper.js</span> 里这个函数，帮我在 <span style="color: var(--accent-2);">@orderService.js</span> 里也加上同样的日期格式化逻辑
+        </div>
+        <div style="margin-top: 0.8em; color: var(--ink-3); font-size: 0.9em;">
+          <div style="margin-bottom: 0.3em;">✓ 已读取 dateHelper.js</div>
+          <div style="margin-bottom: 0.3em;">✓ 已读取 orderService.js</div>
+          <div style="margin-bottom: 0.3em;">→ 找到 3 处需要修改的位置</div>
+          <div style="color: var(--accent-2);">✓ 修改完成</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><span>ASK MODE · STEP 3</span><span>07 / 14</span></div>
+</section>
+
+<!-- === SLIDE 8: SECTION === -->
+<section class="slide section-divider bg-grid" data-slide="8">
+  <div class="s-head"><div class="brand"><span class="dot"></span>DEMO · 场景二</div><div class="pageno">08 / 14</div></div>
+  <div class="num reveal r-1">— LEVEL 2 / AGENT MODE</div>
+  <h2 class="label reveal r-2">代理式编程</h2>
+  <p class="desc reveal r-3">AI 像一个真正的工程师——规划、执行、验证，你只需要在最后点点头。</p>
+</section>
+
+<!-- === SLIDE 9: Agent Mode Step 1 === -->
+<section class="slide bg-grid" data-slide="9">
+  <div class="s-head"><div class="brand"><span class="dot"></span>场景二 · Step 1</div><div class="pageno">09 / 14</div></div>
+  <div class="demo-step">
+    <div class="text-side">
+      <span class="eyebrow reveal r-1">AGENT MODE · STEP 1</span>
+      <h2 class="h-2 reveal r-2">描述需求，<span class="accent-2">AI 自动生成计划</span></h2>
+      <p class="body-md reveal r-3">切换到 Agent Mode，用自然语言描述完整功能需求。AI 不会立刻写代码——它会先<strong class="accent-2">分析需求、拆解步骤、生成 Action Flow</strong>。</p>
+      <div class="step-row reveal r-4" style="border-top: 1px solid var(--line); padding-top: var(--gap-md);">
+        <div class="step-content"><h4>场景：订单退款功能</h4><p>后端 API + 数据库字段 + 前端页面 + 参数校验</p></div>
+      </div>
+    </div>
+    <div class="visual-side reveal r-3">
+      <div class="visual-header"><span class="dot g"></span>ACTION FLOW · PLAN</div>
+      <div class="visual-body" style="gap: 0.4em;">
+        <div style="display:flex; align-items:center; gap: 0.5em; padding: 0.4em 0;"><span style="color: var(--accent-2);">✓</span> <span style="color: var(--ink-3);">1. 分析项目结构与技术栈</span></div>
+        <div style="display:flex; align-items:center; gap: 0.5em; padding: 0.4em 0;"><span style="color: var(--accent-2);">✓</span> <span style="color: var(--ink-3);">2. 修改数据库模型（添加字段）</span></div>
+        <div style="display:flex; align-items:center; gap: 0.5em; padding: 0.4em 0;"><span style="color: var(--gold);">→</span> <span style="color: var(--ink);">3. 创建退款 API 接口</span></div>
+        <div style="display:flex; align-items:center; gap: 0.5em; padding: 0.4em 0;"><span style="color: var(--ink-4);">○</span> <span style="color: var(--ink-3);">4. 修改前端页面（按钮+表单）</span></div>
+        <div style="display:flex; align-items:center; gap: 0.5em; padding: 0.4em 0;"><span style="color: var(--ink-4);">○</span> <span style="color: var(--ink-3);">5. 添加参数校验与错误处理</span></div>
+        <div style="margin-top: 0.5em; padding-top: 0.5em; border-top: 1px solid var(--line); color: var(--ink-4); font-size: 0.85em;">共 5 个步骤 · 预计修改 6 个文件</div>
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><span>AGENT MODE · STEP 1</span><span>09 / 14</span></div>
+</section>
+
+<!-- === SLIDE 10: Agent Mode Step 2 === -->
+<section class="slide bg-grid" data-slide="10">
+  <div class="s-head"><div class="brand"><span class="dot"></span>场景二 · Step 2</div><div class="pageno">10 / 14</div></div>
+  <div class="demo-step">
+    <div class="text-side">
+      <span class="eyebrow reveal r-1">AGENT MODE · STEP 2</span>
+      <h2 class="h-2 reveal r-2">逐步执行，<span class="accent-2">实时展示</span></h2>
+      <p class="body-md reveal r-3">每一步 AI 都会<strong class="accent-2">先展示计划，征得你同意后再执行</strong>。你可以编辑步骤、跳过某步、或者全部接受。</p>
+      <div class="step-row reveal r-4" style="border-top: 1px solid var(--line); padding-top: var(--gap-md);">
+        <div class="step-content"><h4>修改摘要</h4><p>修改 5 个文件 · 新增 1 个文件<br/>全部测试通过 · 接口兼容</p></div>
+      </div>
+    </div>
+    <div class="visual-side reveal r-3">
+      <div class="visual-header"><span class="dot y"></span>DIFF VIEW · orderController.js</div>
+      <div class="visual-body">
+        <div class="code-block">
+          <span style="color: var(--accent-3);">- // 旧代码...</span><br/>
+          <span style="color: var(--accent-2);">+ async function requestRefund(req, res) {</span><br/>
+          <span style="color: var(--accent-2);">+   const { id } = req.params;</span><br/>
+          <span style="color: var(--accent-2);">+   const { reason } = req.body;</span><br/>
+          <span style="color: var(--accent-2);">+   </span><br/>
+          <span style="color: var(--accent-2);">+   // 参数校验</span><br/>
+          <span style="color: var(--accent-2);">+   if (!reason || reason.length &gt; 500) {</span><br/>
+          <span style="color: var(--accent-2);">+     return res.status(400).json(...);</span><br/>
+          <span style="color: var(--accent-2);">+   }</span><br/>
+          <span style="color: var(--accent-2);">+   </span><br/>
+          <span style="color: var(--accent-2);">+   // 业务逻辑...</span><br/>
+          <span style="color: var(--accent-2);">+ }</span>
+        </div>
+        <div style="display:flex; gap: 0.5em; margin-top: 0.5em;">
+          <span style="background: var(--accent-2); color: var(--bg-0); padding: 0.3em 0.8em; border-radius: 4px; font-size: 0.85em; font-weight: 600;">Accept All Changes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><span>AGENT MODE · STEP 2</span><span>10 / 14</span></div>
+</section>
+
+<!-- === SLIDE 11: Agent Mode Key Message === -->
+<section class="slide bg-grid" data-slide="11">
+  <div class="s-head"><div class="brand"><span class="dot"></span>场景二 · 总结</div><div class="pageno">11 / 14</div></div>
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: var(--gap-lg);">
+    <span class="eyebrow reveal r-1">AGENT MODE · KEY TAKEAWAY</span>
+    <h2 class="h-display reveal r-2" style="max-width: 90%;">AI 替你当<br/><span class="accent-2">工程师</span></h2>
+    <p class="body-lg reveal r-3" style="max-width: 60%;">不是"帮你写代码"，而是"替你当工程师"——<br/>理解项目、规划任务、跨文件协作、自我验证。<br/><strong class="accent-2">你只需要在最后点点头。</strong></p>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-md); margin-top: var(--gap-md); width: 100%; max-width: 800px;" class="reveal r-4">
+      <div style="border: 1px solid var(--line); border-radius: 10px; padding: var(--gap-md); text-align: center;">
+        <div style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: var(--accent-2);">5</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--ink-4); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.5em;">Files Modified</div>
+      </div>
+      <div style="border: 1px solid var(--line); border-radius: 10px; padding: var(--gap-md); text-align: center;">
+        <div style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: var(--accent-2);">1</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--ink-4); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.5em;">New File</div>
+      </div>
+      <div style="border: 1px solid var(--line); border-radius: 10px; padding: var(--gap-md); text-align: center;">
+        <div style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: var(--accent-2);">0</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--ink-4); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.5em;">Manual Bugs</div>
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><span>AGENT MODE · SUMMARY</span><span>11 / 14</span></div>
+</section>
+
+<!-- === SLIDE 12: SECTION === -->
+<section class="slide section-divider bg-grid" data-slide="12">
+  <div class="s-head"><div class="brand"><span class="dot"></span>DEMO · 场景三</div><div class="pageno">12 / 14</div></div>
+  <div class="num reveal r-1">— LEVEL 3 / QUEST MODE</div>
+  <h2 class="label reveal r-2">自主式编程</h2>
+  <p class="desc reveal r-3">你给一份任务说明书，AI 自己干一整天的活——26 小时不间断，自我修复，交付验收。</p>
+</section>
+
+<!-- === SLIDE 13: Quest Mode === -->
+<section class="slide bg-grid" data-slide="13">
+  <div class="s-head"><div class="brand"><span class="dot"></span>场景三 · Quest</div><div class="pageno">13 / 14</div></div>
+  <div class="demo-step">
+    <div class="text-side">
+      <span class="eyebrow reveal r-1">QUEST MODE · WORKFLOW</span>
+      <h2 class="h-2 reveal r-2">Spec 驱动，<span class="accent-2">自主交付</span></h2>
+      <div style="display:flex; flex-direction:column; gap: var(--gap-sm);">
+        <div class="step-row reveal r-3"><div class="step-badge">1</div><div class="step-content"><h4>编写 Spec</h4><p>目标、验收标准、约束条件——写得越清楚，执行效果越好</p></div></div>
+        <div class="step-row reveal r-4"><div class="step-badge">2</div><div class="step-content"><h4>AI 深度分析</h4><p>读取代码库、分析依赖、规划拆分策略</p></div></div>
+        <div class="step-row reveal r-5"><div class="step-badge">3</div><div class="step-content"><h4>多步骤执行</h4><p>12 个步骤自主推进，遇到错误自我修复</p></div></div>
+        <div class="step-row reveal r-6"><div class="step-badge">4</div><div class="step-content"><h4>交付验收</h4><p>测试通过率 100%、覆盖率 87%、文档更新</p></div></div>
+      </div>
+      <div class="step-row reveal r-7" style="border-top: 1px solid var(--line); padding-top: var(--gap-md);">
+        <div class="step-content"><h4>关键话术</h4><p><em>"Quest 不是'更快的工程师'，而是'永不疲倦的工程师'——你下班前给任务，第二天早上来验收。"</em></p></div>
+      </div>
+    </div>
+    <div class="visual-side reveal r-3">
+      <div class="visual-header"><span class="dot g"></span>QUEST RESULT · 45 MIN</div>
+      <div class="visual-body" style="gap: 0.4em;">
+        <div style="color: var(--ink); font-weight: 600; margin-bottom: 0.5em;">✓ 任务完成 · 重构订单统计模块</div>
+        <div style="display:flex; align-items:center; gap: 0.5em; padding: 0.3em 0;"><span style="color: var(--accent-2);">✓</span> 创建 3 个新服务文件</div>
+        <div style="display:flex; align-items:center; gap: 0.5em; padding: 0.3em 0;"><span style="color: var(--accent-2);">✓</span> 编写 47 个单元测试</div>
+        <div style="display:flex; align-items:center; gap: 0.5em; padding: 0.3em 0;"><span style="color: var(--accent-2);">✓</span> 测试覆盖率 <span style="color: var(--gold); font-weight: 700;">87%</span>（目标 80%）</div>
+        <div style="display:flex; align-items:center; gap: 0.5em; padding: 0.3em 0;"><span style="color: var(--accent-2);">✓</span> 更新 6 处引用代码</div>
+        <div style="display:flex; align-items:center; gap: 0.5em; padding: 0.3em 0;"><span style="color: var(--accent-2);">✓</span> 删除旧文件 orderStats.js</div>
+        <div style="display:flex; align-items:center; gap: 0.5em; padding: 0.3em 0;"><span style="color: var(--accent-2);">✓</span> 更新 README 文档</div>
+        <div style="display:flex; align-items:center; gap: 0.5em; padding: 0.3em 0;"><span style="color: var(--accent-2);">✓</span> 全部测试通过</div>
+        <div style="margin-top: 0.5em; padding-top: 0.5em; border-top: 1px solid var(--line); color: var(--ink-4); font-size: 0.85em;">原 800 行混乱代码 → 3 个结构清晰的服务</div>
+      </div>
+    </div>
+  </div>
+  <div class="s-foot"><span>QUEST MODE · DELIVERY</span><span>13 / 14</span></div>
+</section>
+
+<!-- === SLIDE 14: SUMMARY === -->
+<section class="slide bg-grid" data-slide="14">
+  <div class="s-head"><div class="brand"><span class="dot"></span>总结</div><div class="pageno">14 / 14</div></div>
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--gap-lg);">
+    <span class="eyebrow reveal r-1">SUMMARY · 3 LEVELS</span>
+    <h2 class="h-1 reveal r-2">递进的能力<span class="accent-2">体系</span></h2>
+    <div class="pyramid">
+      <div class="pyramid-level reveal r-3" style="width: 100%;">
+        <div class="pnum">LEVEL 4</div>
+        <div class="ptitle">Experts Mode · 专家团</div>
+        <div class="pdesc">多智能体并行协作</div>
+      </div>
+      <div class="pyramid-level highlight reveal r-4" style="width: 95%;">
+        <div class="pnum">LEVEL 3</div>
+        <div class="ptitle">Quest Mode · 自主编程</div>
+        <div class="pdesc">Spec 驱动 · 26 小时 · 自我修复</div>
+      </div>
+      <div class="pyramid-level reveal r-5" style="width: 85%;">
+        <div class="pnum">LEVEL 2</div>
+        <div class="ptitle">Agent Mode · 代理编程</div>
+        <div class="pdesc">需求描述 · 多文件协作 · 可视化计划</div>
+      </div>
+      <div class="pyramid-level reveal r-6" style="width: 70%;">
+        <div class="pnum">LEVEL 1</div>
+        <div class="ptitle">Ask Mode · 对话编程</div>
+        <div class="pdesc">自然语言 · 代码生成 · 内联编辑</div>
+      </div>
+    </div>
+    <p class="body-lg reveal r-7" style="text-align: center; max-width: 70%; margin: 0 auto;"><strong class="accent-2">越往上走，AI 自主性越高，人的参与度越低，效率提升越大。</strong></p>
+  </div>
+  <div class="s-foot"><span>QODER · BEYOND CHAT, GET IT DONE</span><span>14 / 14</span></div>
+</section>
+
+</main>
+
+<nav class="deck-nav" id="navDots" aria-label="幻灯片导航"></nav>
+<div class="hint"><kbd>←</kbd><kbd>→</kbd> 切换 · <kbd>F</kbd> 全屏</div>
+
+<script>
+class SlidePresentation {
+  constructor() {
+    this.slides = Array.from(document.querySelectorAll('.slide'));
+    this.total = this.slides.length;
+    this.current = 0;
+    this.navDotsContainer = document.getElementById('navDots');
+    this.progressFill = document.getElementById('progressFill');
+    this.touchStartX = 0;
+    this.touchStartY = 0;
+    this.init();
+  }
+  init() {
+    this.buildNavDots();
+    this.bindEvents();
+    this.goTo(0, true);
+  }
+  buildNavDots() {
+    this.navDotsContainer.innerHTML = "";
+    for (let i = 0; i < this.total; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'nav-dot';
+      btn.setAttribute('aria-label', `第 ${i + 1} 页`);
+      btn.addEventListener('click', () => this.goTo(i));
+      this.navDotsContainer.appendChild(btn);
+    }
+  }
+  bindEvents() {
+    document.addEventListener('keydown', (e) => {
+      switch (e.key) {
+        case 'ArrowRight': case 'ArrowDown': case ' ': case 'PageDown':
+          e.preventDefault(); this.next(); break;
+        case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+          e.preventDefault(); this.prev(); break;
+        case 'Home': e.preventDefault(); this.goTo(0); break;
+        case 'End': e.preventDefault(); this.goTo(this.total - 1); break;
+        case 'f': case 'F': this.toggleFullscreen(); break;
+      }
+    });
+    document.addEventListener('touchstart', (e) => {
+      this.touchStartX = e.changedTouches[0].screenX;
+      this.touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - this.touchStartX;
+      const dy = e.changedTouches[0].screenY - this.touchStartY;
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+        if (dx < 0) this.next(); else this.prev();
+      }
+    }, { passive: true });
+  }
+  goTo(index, instant = false) {
+    if (index < 0 || index >= this.total) return;
+    this.slides[this.current].classList.remove('active');
+    this.current = index;
+    this.slides[this.current].classList.add('active');
+    Array.from(this.navDotsContainer.children).forEach((dot, i) => {
+      dot.classList.toggle('active', i === this.current);
+    });
+    const pct = ((this.current + 1) / this.total) * 100;
+    this.progressFill.style.width = pct + '%';
+  }
+  next() { this.goTo(Math.min(this.current + 1, this.total - 1)); }
+  prev() { this.goTo(Math.max(this.current - 1, 0)); }
+  toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.();
+    } else {
+      document.exitFullscreen?.();
+    }
+  }
+}
+document.addEventListener('DOMContentLoaded', () => new SlidePresentation());
+</script>
+
+</body>
+</html>
