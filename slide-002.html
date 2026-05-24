@@ -757,15 +757,43 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #05060a; c
 </head>
 <body>
 <main class="deck">
-<section class="slide section-divider bg-grid active" data-slide="2">
+<section class="slide bg-grid active" data-slide="2">
   <div class="s-head">
-    <div class="brand"><span class="dot"></span>QODER · 产品分享</div>
-    <div class="pageno">02 / 20</div>
+    <div class="brand"><span class="dot"></span>背景回顾</div>
+    <div class="pageno">04 / 22</div>
   </div>
-  <div class="num reveal r-1">— 01 / SECTION</div>
-  <h2 class="label reveal r-2">行业背景</h2>
-  <p class="desc reveal r-3">AI Coding 已从“辅助编码”进入“AI 自主编程”时代——这是一次开发范式的迁移。</p>
-  <div class="ribbon"></div>
+  <div style="display:flex; flex-direction:column; gap: var(--gap-sm);">
+    <span class="eyebrow reveal r-1">LLM EVOLUTION</span>
+    <h2 class="h-1 reveal r-2">大模型<span class="accent-2">发展简史</span></h2>
+    <p class="body-md reveal r-3">从预训练语言模型到 AI 自主编程，每一次突破都在重新定义软件开发的边界。</p>
+  </div>
+  <div style="flex:1; display:flex; align-items:center; gap: var(--gap-lg); margin-top: var(--gap-md);">
+    <div style="flex:1; display:flex; flex-direction:column; gap: var(--gap-md);">
+      <div class="reveal r-3" style="border-left: 3px solid var(--accent-2); padding-left: var(--gap-md);">
+        <div style="font-family:'JetBrains Mono', monospace; font-size: clamp(0.7rem, 0.85vw, 0.9rem); color: var(--accent-2); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.3em;">2018 · GPT-1.0</div>
+        <div style="font-size: clamp(1.05rem, 1.4vw, 1.3rem); font-weight: 600; color: var(--ink); margin-bottom: 0.3em;">预训练语言模型时代开启</div>
+        <div style="font-size: clamp(0.85rem, 1.05vw, 1.05rem); color: var(--ink-3); line-height: 1.5;">OpenAI 发布 GPT-1，证明"无监督预训练 + 微调"范式可行，NLP 进入新纪元。</div>
+      </div>
+      <div class="reveal r-4" style="border-left: 3px solid var(--accent); padding-left: var(--gap-md);">
+        <div style="font-family:'JetBrains Mono', monospace; font-size: clamp(0.7rem, 0.85vw, 0.9rem); color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.3em;">2023 · 百模大战</div>
+        <div style="font-size: clamp(1.05rem, 1.4vw, 1.3rem); font-weight: 600; color: var(--ink); margin-bottom: 0.3em;">全球大模型爆发</div>
+        <div style="font-size: clamp(0.85rem, 1.05vw, 1.05rem); color: var(--ink-3); line-height: 1.5;">ChatGPT 引爆市场，GPT-4、Claude、Llama、文心、通义千问等百家争鸣，模型能力指数级跃升。</div>
+      </div>
+      <div class="reveal r-5" style="border-left: 3px solid var(--gold); padding-left: var(--gap-md);">
+        <div style="font-family:'JetBrains Mono', monospace; font-size: clamp(0.7rem, 0.85vw, 0.9rem); color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.3em;">2026 · OpenClaw 问世</div>
+        <div style="font-size: clamp(1.05rem, 1.4vw, 1.3rem); font-weight: 600; color: var(--ink); margin-bottom: 0.3em;">AI 自主编程新纪元</div>
+        <div style="font-size: clamp(0.85rem, 1.05vw, 1.05rem); color: var(--ink-3); line-height: 1.5;">从"对话式 AI"走向"自主式 AI"，AI 不再只是回答问题，而是独立完成任务——这是开发范式的根本迁移。</div>
+      </div>
+    </div>
+    <div class="reveal r-3" style="width: clamp(200px, 25vw, 350px); height: clamp(280px, 40vh, 450px); border: 1px solid var(--line); border-radius: clamp(12px, 1.4vw, 18px); overflow: hidden; background: linear-gradient(180deg, rgba(124,92,255,0.08), rgba(37,208,168,0.04)); display:flex; flex-direction:column; align-items:center; justify-content:center; gap: var(--gap-md); flex-shrink:0;">
+      <div style="font-family:'JetBrains Mono', monospace; font-size: clamp(0.65rem, 0.8vw, 0.85rem); color: var(--ink-4); letter-spacing: 0.2em; text-transform: uppercase;">PARADIGM SHIFT</div>
+      <div style="font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; color: var(--ink); line-height: 1;">2026</div>
+      <div style="font-size: clamp(0.9rem, 1.2vw, 1.1rem); color: var(--ink-2); text-align: center; max-width: 80%;">从"辅助工具"到"自主队友"</div>
+      <div style="width: 60%; height: 1px; background: var(--line); margin: 0.5em 0;"></div>
+      <div style="font-size: clamp(0.75rem, 0.95vw, 0.9rem); color: var(--ink-3); text-align: center;">The year AI starts<br/>writing software<br/>for humans</div>
+    </div>
+  </div>
+  <div class="s-foot"><span>LLM EVOLUTION · 2018-2026</span><span>04 / 22</span></div>
 </section>
 </main>
 </body>
