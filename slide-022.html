@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Qoder 产品分享 · Slide 22</title>
+<title>Qoder 产品分享 · Beyond chat, get it done</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -756,30 +756,54 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #05060a; c
 </style>
 </head>
 <body>
-<main class="deck">
-<section class="slide cta bg-grid bg-glow active" data-slide="22">
+
+<div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+
+<main class="deck" id="deck">
+
+<!-- /* === SLIDE 1: TITLE-HERO === */ -->
+<section class="slide bg-grid" data-slide="22">
   <div class="s-head">
-    <div class="brand"><span class="dot"></span>下一步</div>
-    <div class="pageno">22 / 22</div>
+    <div class="brand"><span class="dot"></span>价格方案</div>
+    <div class="pageno">21 / 23</div>
   </div>
-  <div style="display:flex; flex-direction:column; justify-content:center; flex:1; gap: var(--gap-md);">
-    <span class="eyebrow reveal r-1">START NOW</span>
-    <h2 class="cta-headline reveal r-2">让 AI 真正<br/>完成任务。</h2>
-    <p class="cta-sub reveal r-3">立即在阿里云市场开通 Qoder Teams，1 席起购，先试再扩。</p>
-    <div class="cta-row reveal r-4">
-      <a class="btn" href="https://docs.qoder.com/zh" target="_blank">▸ 立即开通</a>
-      <a class="btn ghost" href="https://docs.qoder.com/zh" target="_blank">阅读文档</a>
+  <div style="margin-bottom: var(--gap-md);">
+    <span class="eyebrow reveal r-1">PRICING · 阿里云市场</span>
+    <h2 class="h-1 reveal r-2">人民币结算，<span class="accent-2">可开增值税专票</span></h2>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card reveal r-2">
+      <div class="pname">个人版 · Pro</div>
+      <div class="pprice"><span class="cur">$</span>20<span class="per">/ 月</span></div>
+      <p class="pdesc">独立开发者与轻度使用场景。</p>
+      <ul class="feats">
+        <li>2,000 Credits / 月</li>
+        <li>全部 Agent / Quest 能力</li>
+        <li>个人订阅，按月付费</li>
+      </ul>
     </div>
-    <div class="cta-row reveal r-5" style="margin-top: var(--gap-md);">
-      <div class="contact">
-        <div><span>WEB</span>docs.qoder.com/zh</div>
-        <div><span>BUY</span>阿里云市场 → 搜索 "Qoder"</div>
-        <div><span>FORUM</span>forum.qoder.com</div>
-      </div>
+    <div class="price-card featured reveal r-3">
+      <div class="pname">Teams · 企业版</div>
+      <div class="pprice"><span class="cur">¥</span>220<span class="per">/ 席 · 月</span></div>
+      <p class="pdesc">中国企业首选，1 席起购，可随时扩容。</p>
+      <ul class="feats">
+        <li>2,000 Credits / 席 / 月</li>
+        <li>SSO · 域管控 · 隐私模式</li>
+        <li>共享资源包 ¥294 / 2,000 Credits</li>
+        <li>阿里云直接下单，开票合规</li>
+      </ul>
+    </div>
+    <div class="price-card reveal r-4">
+      <div class="pname">个人版 · Ultra</div>
+      <div class="pprice"><span class="cur">$</span>200<span class="per">/ 月</span></div>
+      <p class="pdesc">高频重度用户，对标海外旗舰。</p>
+      <ul class="feats">
+        <li>20,000 Credits / 月</li>
+        <li>含全部高级模型权限</li>
+        <li>对比 Cursor Ultra 同价位</li>
+      </ul>
     </div>
   </div>
-  <div class="s-foot"><span>QODER · BEYOND CHAT, GET IT DONE</span><span>22 / 22</span></div>
-</section>
-</main>
-</body>
+  <div class="s-foot"><span>BUY · 阿里云市场搜索 "Qoder"</span><span>21 / 23</span></div>
+</section></body>
 </html>
